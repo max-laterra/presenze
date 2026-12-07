@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- La Terra – Registro presenze · versione 1.11 · 6 novembre 2026
+<!-- La Terra – Registro presenze · versione 1.12 · 7 dicembre 2026
      Telefono e computer tenuti insieme dall'archivio online.
      Storico delle modifiche: vedi README.md -->
 <html lang="it">
@@ -640,7 +640,7 @@ table.griglia td.cella.visto{font-weight:900}
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
     </div>
 
-    <p class="versione">La Terra · Registro presenze<br>versione 1.11</p>
+    <p class="versione">La Terra · Registro presenze<br>versione 1.12</p>
   </section>
 
 </main>
@@ -2168,7 +2168,7 @@ function erroreLeggibile(stato, corpo){
 }
 
 /* Una chiamata, con il messaggio d'errore leggibile se va storta. */
-async function chiamaNuvola(percorso, opzioni){
+async function chiamaNuvola(percorso, opzioni, conTestate){
   const c = configNuvola();
   if(!c) throw new Error('archivio non collegato');
   let risposta;
@@ -2185,7 +2185,7 @@ async function chiamaNuvola(percorso, opzioni){
     err.stato = risposta.status;
     throw err;
   }
-  return corpo;
+  return conTestate ? {corpo: corpo, testate: risposta.headers} : corpo;   // dalla 1.12: le testate servono per il totale
 }
 
 /* --- accesso --- */
@@ -2222,13 +2222,14 @@ async function rinnovaPermesso(){
 }
 function esciNuvola(){
   lsSet('sessione', null);
+  lsDel('righeArchivio');
   lsSet('primoInvio', false);
   aggiornaStatoNuvola();
   renderNuvola();
 }
 
 /* --- lettura e scrittura delle tabelle --- */
-async function tabella(metodo, nome, {query = '', corpo = null, unisci = false} = {}){
+async function tabella(metodo, nome, {query = '', corpo = null, unisci = false, conteggio = false} = {}){
   let s = sessioneNuvola();
   if(!s) throw new Error('non hai fatto l\'accesso');
   if(Date.now() > s.scade){ await rinnovaPermesso(); s = sessioneNuvola(); }
@@ -2243,24 +2244,69 @@ async function tabella(metodo, nome, {query = '', corpo = null, unisci = false} 
   const opzioni = {method: metodo, headers: testate};
   if(corpo) opzioni.body = JSON.stringify(corpo);
   if(metodo === 'GET') delete testate['Prefer'];
+  if(conteggio) testate['Prefer'] = 'count=exact';   // dalla 1.12: l'archivio dice anche quante righe ha in tutto
+  const fine = r => conteggio ? {corpo: r.corpo, totale: totaleDa(r.testate)} : r;
 
   try{
-    return await chiamaNuvola('/rest/v1/' + nome + query, opzioni);
+    return fine(await chiamaNuvola('/rest/v1/' + nome + query, opzioni, conteggio));
   }catch(e){
     // il permesso può essere scaduto fra un controllo e l'altro: un tentativo in più
     if(e.stato === 401){
       await rinnovaPermesso();
       opzioni.headers['Authorization'] = 'Bearer ' + sessioneNuvola().permesso;
-      return await chiamaNuvola('/rest/v1/' + nome + query, opzioni);
+      return fine(await chiamaNuvola('/rest/v1/' + nome + query, opzioni, conteggio));
     }
     throw e;
   }
+}
+/* dalla 1.12: il totale che l'archivio scrive nella risposta ("0-999/1234" → 1234); null se non c'è */
+function totaleDa(testate){
+  let cr = '';
+  try{ cr = (testate && testate.get && testate.get('content-range')) || ''; }catch(e){}
+  const m = /\/(\d+)\s*$/.exec(cr);
+  return m ? Number(m[1]) : null;
 }
 const leggiTabella  = (nome, query) => tabella('GET', nome, {query: query || '?select=*'});
 const scriviTabella = (nome, righe, conflitto) =>
   tabella('POST', nome, {corpo: righe, unisci: true,
                          query: conflitto ? '?on_conflict=' + conflitto : ''});
 const cancellaDa    = (nome, query) => tabella('DELETE', nome, {query: query});
+
+/* Dalla 1.12: tutte le righe di una tabella, a blocchi.
+   L'archivio restituisce al massimo un certo numero di righe per ogni richiesta (in Supabase
+   l'impostazione «Max rows», di solito 1000). Fino alla 1.11 le presenze si chiedevano tutte
+   in una volta: superate le 1000 righe, quelle in più non arrivavano e sparivano dallo schermo
+   (restavano nell'archivio e arrivavano ai telefoni degli autisti).
+   Ora si chiedono a blocchi, in un ordine fisso, finché non sono arrivate tutte quelle che
+   l'archivio dice di avere. Se ne manca qualcuna si riprova una volta; se manca ancora, errore:
+   chi chiama non cambia niente sul dispositivo. */
+const RIGHE_PER_BLOCCO = 1000;
+async function leggiTutto(nome, ordine){
+  let mancanti = '';
+  for(let tentativo = 1; tentativo <= 2; tentativo++){
+    const righe = [];
+    let totale = null, da = 0;
+    for(let giro = 0; giro < 2000; giro++){
+      const q = '?select=*&order=' + ordine + '&limit=' + RIGHE_PER_BLOCCO + '&offset=' + da;
+      let corpo;
+      if(da === 0){
+        const r = await tabella('GET', nome, {query: q, conteggio: true});
+        corpo = r.corpo; totale = r.totale;
+      } else {
+        try{ corpo = await tabella('GET', nome, {query: q}); }
+        catch(e){ if(e.stato === 416) corpo = []; else throw e; }   // oltre la fine: non c'è altro
+      }
+      const pezzo = Array.isArray(corpo) ? corpo : [];
+      for(const x of pezzo) righe.push(x);
+      da += pezzo.length;
+      if(!pezzo.length) break;                        // finite
+      if(totale !== null && da >= totale) break;      // arrivate tutte quelle che l'archivio dice di avere
+    }
+    if(totale === null || righe.length >= totale) return {righe: righe, totale: totale === null ? righe.length : totale};
+    mancanti = nome + ': arrivate ' + righe.length + ' righe su ' + totale;
+  }
+  throw new Error('archivio letto solo in parte (' + mancanti + '), riprovo più tardi');
+}
 
 /* ============================================================
    Motore della sincronizzazione.
@@ -2370,37 +2416,61 @@ async function mandaTutto(){
   if(pastiRighe.length) await scriviTabella('pasti', pastiRighe, 'utente,dipendente_id,mese');
 }
 
-/* --- scarico tutto e lo metto al posto di quello locale --- */
+/* --- scarico tutto e lo metto al posto di quello locale ---
+   Dalla 1.12 presenze e pasti arrivano a blocchi (leggiTutto) e, se l'archivio risponde
+   solo in parte, qui non si cambia niente: resta quello che c'era. */
 async function scaricaTutto(){
-  const dip = await leggiTabella('dipendenti', '?select=*&order=ordine');
-  const pre = await leggiTabella('presenze');
-  const pas = await leggiTabella('pasti');
+  const rd = await tabella('GET', 'dipendenti', {query: '?select=*&order=ordine', conteggio: true});
+  const dip = Array.isArray(rd.corpo) ? rd.corpo : [];
+  if(rd.totale !== null && dip.length < rd.totale)
+    throw new Error('archivio letto solo in parte (dipendenti: arrivati ' + dip.length + ' su ' + rd.totale + '), riprovo più tardi');
+  const lp = await leggiTutto('presenze', 'giorno.asc,dipendente_id.asc,utente.asc');
+  const la = await leggiTutto('pasti', 'mese.asc,dipendente_id.asc,utente.asc');
+  const pre = lp.righe, pas = la.righe;
 
   /* Rete di sicurezza. Se l'archivio risulta vuoto ma qui dentro ci sono
      dati, NON si cancella niente: si rimanda tutto su. Un archivio
      svuotato per sbaglio non deve portarsi via l'unica copia buona. */
-  if(!(dip || []).length && !(pre || []).length
+  if(!dip.length && !pre.length
      && (employees.length || tuttiIMesi().length)){
     await mandaTutto();
     return 'rimandato';
   }
 
-  employees = (dip || []).map(d=>({
-    id: d.id, nome: d.nome, attivo: d.attivo, eliminato: d.eliminato, ordine: d.ordine
-  }));
+  /* Dalla 1.12: quello che è stato segnato MENTRE si scaricava è ancora in coda: resta sullo
+     schermo (prima spariva fino al giro dopo) e parte all'archivio con il prossimo giro. */
+  const coda = codaModifiche();
+  const listaInCoda = coda.filter(op=>op.t === 'dipendenti').pop();
+  employees = listaInCoda
+    ? listaInCoda.lista.map(e=>Object.assign({}, e))
+    : dip.map(d=>({
+        id: d.id, nome: d.nome, attivo: d.attivo, eliminato: d.eliminato, ordine: d.ordine
+      }));
   lsSet('employees', employees);
 
   const nuovi = {};
-  (pre || []).forEach(p=>{
+  const mese = k => nuovi[k] || (nuovi[k] = {marks:{}, pasti:{}});
+  pre.forEach(p=>{
     const g = String(p.giorno).slice(0,10);
-    const k = g.slice(0,7);
-    if(!nuovi[k]) nuovi[k] = {marks:{}, pasti:{}};
-    if(!nuovi[k].marks[g]) nuovi[k].marks[g] = {};
-    nuovi[k].marks[g][p.dipendente_id] = p.codice;
+    const m = mese(g.slice(0,7));
+    if(!m.marks[g]) m.marks[g] = {};
+    m.marks[g][p.dipendente_id] = p.codice;
   });
-  (pas || []).forEach(p=>{
-    if(!nuovi[p.mese]) nuovi[p.mese] = {marks:{}, pasti:{}};
-    nuovi[p.mese].pasti[p.dipendente_id] = Number(p.importo);
+  pas.forEach(p=>{
+    mese(p.mese).pasti[p.dipendente_id] = Number(p.importo);
+  });
+  coda.forEach(op=>{
+    if(op.t === 'presenza' && op.giorno){
+      const m = mese(op.giorno.slice(0,7));
+      if(op.codice){ (m.marks[op.giorno] || (m.marks[op.giorno] = {}))[op.id] = op.codice; }
+      else if(m.marks[op.giorno]){
+        delete m.marks[op.giorno][op.id];
+        if(!Object.keys(m.marks[op.giorno]).length) delete m.marks[op.giorno];
+      }
+    } else if(op.t === 'pasto' && op.mese){
+      if(op.importo != null && op.importo > 0) mese(op.mese).pasti[op.id] = Number(op.importo);
+      else if(nuovi[op.mese]) delete nuovi[op.mese].pasti[op.id];
+    }
   });
 
   // i mesi che l'archivio non ha più non devono restare qui
@@ -2408,6 +2478,7 @@ async function scaricaTutto(){
   months = nuovi;
   Object.keys(nuovi).forEach(k=> lsSet('month.'+k, nuovi[k]));
   ensureMonth(curMonth); ensureMonth(sumMonth);
+  lsSet('righeArchivio', lp.totale);      // dalla 1.12: si legge nelle impostazioni, accanto all'ultimo allineamento
 }
 
 /* --- il giro completo --- */
@@ -2418,6 +2489,7 @@ async function sincronizza(silenzioso){
     return false;
   }
   sincroInCorso = true;
+  let riuscito = false;
   aggiornaStatoNuvola('lavoro');
   try{
     await svuotaCoda();
@@ -2437,6 +2509,7 @@ async function sincronizza(silenzioso){
     if(esito === 'rimandato'){
       if(!silenzioso) toast('L\'archivio era vuoto: ho rimandato su tutto');
     } else if(!silenzioso) toast('Allineato');
+    riuscito = true;
     return true;
   }catch(e){
     if(!silenzioso) toast('Non allineato: ' + (e.message || 'riprovo più tardi'));
@@ -2445,6 +2518,11 @@ async function sincronizza(silenzioso){
     sincroInCorso = false;
     aggiornaStatoNuvola();
     renderNuvola();
+    // dalla 1.12: se mentre allineava è stato segnato qualcosa, parte subito un altro giro
+    if(riuscito && codaModifiche().length && navigator.onLine){
+      clearTimeout(orologioSincro);
+      orologioSincro = setTimeout(()=>{ sincronizza(true); }, 1500);
+    }
   }
 }
 
@@ -2488,6 +2566,12 @@ function quandoSincro(){
   const ora = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   if(d.toDateString() === oggi.toDateString()) return 'oggi alle ' + ora;
   return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' alle ' + ora;
+}
+/* dalla 1.12: quante presenze ha l'archivio (tutte arrivate su questo dispositivo all'ultimo allineamento) */
+function righeArchivioTxt(){
+  const n = lsGet('righeArchivio', null);
+  if(n == null || isNaN(Number(n))) return '';
+  return ' · ' + Number(n).toLocaleString('it-IT') + (Number(n) === 1 ? ' presenza' : ' presenze') + ' nell\'archivio';
 }
 
 function renderNuvola(){
@@ -2563,7 +2647,7 @@ function renderNuvola(){
   /* 3. tutto a posto */
   const inCoda = codaModifiche().length;
   host.innerHTML = '<div class="stato ok"><i></i><span>Allineato con ' + (sess.email || 'l\'archivio') + '</span></div>'
-    + '<p class="piccolo" style="margin:0 0 12px">Ultimo allineamento: ' + quandoSincro()
+    + '<p class="piccolo" style="margin:0 0 12px">Ultimo allineamento: ' + quandoSincro() + righeArchivioTxt()
     + (inCoda ? ' · ' + inCoda + (inCoda === 1 ? ' modifica ancora da mandare' : ' modifiche ancora da mandare') : '')
     + '</p>'
     + '<div class="riga2"><button class="btn" id="nuvOra">Sincronizza ora</button>'

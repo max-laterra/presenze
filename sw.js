@@ -8,7 +8,7 @@
    c'è qualcosa di nuovo da prendere.
    ============================================================ */
 
-const VERSIONE = 'presenze-1.11';
+const VERSIONE = 'presenze-1.12';
 
 const DA_TENERE = [
   './',
