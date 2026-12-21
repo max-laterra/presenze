@@ -8,7 +8,7 @@
    c'è qualcosa di nuovo da prendere.
    ============================================================ */
 
-const VERSIONE = 'presenze-1.12';
+const VERSIONE = 'presenze-1.13';
 
 const DA_TENERE = [
   './',
@@ -18,6 +18,16 @@ const DA_TENERE = [
   './icona-512.png',
   './icona-mask-192.png',
   './icona-mask-512.png',
+  // dalla 1.13 il carattere dell'app sta qui (prima arrivava da Google Fonts)
+  './caratteri/caratteri.css',
+  './caratteri/archivo-latin-ext-400-normal.woff2',
+  './caratteri/archivo-latin-400-normal.woff2',
+  './caratteri/archivo-latin-ext-500-normal.woff2',
+  './caratteri/archivo-latin-500-normal.woff2',
+  './caratteri/archivo-latin-ext-600-normal.woff2',
+  './caratteri/archivo-latin-600-normal.woff2',
+  './caratteri/archivo-latin-ext-700-normal.woff2',
+  './caratteri/archivo-latin-700-normal.woff2',
 ];
 
 // Appena installato, mette da parte le pagine.
@@ -45,7 +55,7 @@ self.addEventListener('fetch', (evento) => {
   if (richiesta.method !== 'GET') return;
 
   const indirizzo = new URL(richiesta.url);
-  if (indirizzo.origin !== self.location.origin) return;   // caratteri e simili: lasciamoli al browser
+  if (indirizzo.origin !== self.location.origin) return;   // altri siti (l'archivio online): li gestisce il browser
 
   // Le chiamate all'archivio online non si tengono MAI da parte: se le
   // tenessimo, il telefono continuerebbe a rivedere i dati di prima e la

@@ -1,9 +1,9 @@
 # La Terra – Registro presenze
 
-**Versione 1.12** — 7 dicembre 2026
+**Versione 1.13** — 19 dicembre 2026
 
 Il numero di versione è scritto anche nell'app, in fondo alla pagina:
-«La Terra · Registro presenze — versione 1.12».
+«La Terra · Registro presenze — versione 1.13».
 Serve a controllare quale versione è arrivata dopo un aggiornamento.
 
 ---
@@ -11,12 +11,15 @@ Serve a controllare quale versione è arrivata dopo un aggiornamento.
 ## I file di questo pacchetto
 
 Vanno caricati tutti nella radice del repository **presenze** su GitHub
-(Add file › Upload files, poi Commit changes).
+(Add file › Upload files, poi Commit changes). Dalla 1.13 c'è anche la **cartella
+`caratteri`**: va trascinata intera nella pagina di GitHub insieme agli altri file
+(il tasto «choose your files» non sceglie le cartelle; il trascinamento sì).
 
 | File | A cosa serve |
 |---|---|
 | `index.html` | **È l'app.** |
-| `sw.js` | Fa funzionare l'app anche senza rete e la aggiorna (versione interna `presenze-1.12`). |
+| `sw.js` | Fa funzionare l'app anche senza rete e la aggiorna (versione interna `presenze-1.13`). |
+| `caratteri/` | Dalla 1.13: il carattere dell'app (Archivo, 8 file `.woff2`), il foglio `caratteri.css` e la licenza `LICENZA.txt`. |
 | `manifest.webmanifest` | Nome e icona dell'app sulla schermata Home. |
 | `icona-192.png`, `icona-512.png`, `icona-mask-192.png`, `icona-mask-512.png` | Le icone. |
 | `README.md` | Questo file. |
@@ -25,7 +28,45 @@ Nota: su GitHub c'è anche un vecchio file **`sw (1).js`** (versione 1.8,
 nato da un caricamento doppio). L'app non lo usa: si può cancellare.
 
 Dopo il caricamento: chiudi del tutto l'app, aspetta 10 minuti e riaprila.
-In fondo alla pagina deve esserci «versione 1.12».
+In fondo alla pagina deve esserci «versione 1.13».
+
+---
+
+## Modifiche della versione 1.13
+
+Si può caricare quando si vuole: non dipende dall'agenda, dall'app autisti e dal servizio
+notifiche, che non cambiano. Cambiano `index.html`, `sw.js`, questo README e si
+aggiunge la cartella `caratteri`. Nessuna istruzione nuova in Supabase; i dati, il file
+Excel per il commercialista e il funzionamento restano come prima.
+
+### Il carattere sta dentro l'app (niente più Google Fonts)
+- Fino alla 1.12 il carattere dell'app (Archivo) arrivava da Google Fonts: a ogni apertura
+  il telefono o il computer chiedeva il carattere a Google, che vedeva l'indirizzo internet
+  del dispositivo. Ora il carattere è nella cartella `caratteri` dell'app: l'app non chiede
+  più niente a Google.
+- Il carattere si salva anche nella copia per l'uso senza rete: senza internet l'app si apre
+  con il suo carattere (prima usava quello del telefono).
+- Il secondo carattere che arrivava da Google (Carlito) non era usato da nessuna parte ed è
+  stato tolto.
+
+### Protezione della pagina (CSP)
+- La pagina esegue **solo il suo codice**: un nome o una nota con dentro del codice (per
+  esempio scritti apposta da qualcuno) non può far partire niente.
+- La pagina non carica niente da altri siti; i dati vanno solo a indirizzi **https**
+  (l'archivio online e l'indirizzo per l'invio impostati nell'app).
+- Per chi modifica il file: il codice tra `<script>` e `</script>` è riconosciuto da
+  un'impronta scritta in cima alla pagina. Se si cambia anche una sola lettera del codice,
+  l'impronta va rifatta, altrimenti l'app resta bianca.
+
+### Prove fatte prima della consegna
+Le stesse prove della 1.12, rifatte sulla 1.13 con la protezione accesa (62 controlli
+superati): tutte le presenze a blocchi, pagina del giorno completa, segni messi e tolti,
+rete che cade a metà, primo collegamento, accesso scaduto, telefono stretto. In più:
+carattere Archivo caricato dalla cartella dell'app e nessuna richiesta ad altri siti;
+nessuna violazione della protezione; copia di sicurezza scaricata; codice infilato nel nome
+di un autista che non parte; aggiornamento 1.12 → 1.13 come su GitHub (la copia vecchia
+per l'uso senza rete viene tolta, quella nuova ha i caratteri) e app aperta senza rete.
+Non provato: GitHub vero, l'archivio vero e i dispositivi veri dell'ufficio.
 
 ---
 
