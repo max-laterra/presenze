@@ -1,9 +1,9 @@
 # La Terra – Registro presenze
 
-**Versione 1.13** — 19 dicembre 2026
+**Versione 1.14** — 22 dicembre 2026
 
 Il numero di versione è scritto anche nell'app, in fondo alla pagina:
-«La Terra · Registro presenze — versione 1.13».
+«La Terra · Registro presenze — versione 1.14».
 Serve a controllare quale versione è arrivata dopo un aggiornamento.
 
 ---
@@ -18,7 +18,7 @@ Vanno caricati tutti nella radice del repository **presenze** su GitHub
 | File | A cosa serve |
 |---|---|
 | `index.html` | **È l'app.** |
-| `sw.js` | Fa funzionare l'app anche senza rete e la aggiorna (versione interna `presenze-1.13`). |
+| `sw.js` | Fa funzionare l'app anche senza rete e la aggiorna (versione interna `presenze-1.14`). |
 | `caratteri/` | Dalla 1.13: il carattere dell'app (Archivo, 8 file `.woff2`), il foglio `caratteri.css` e la licenza `LICENZA.txt`. |
 | `manifest.webmanifest` | Nome e icona dell'app sulla schermata Home. |
 | `icona-192.png`, `icona-512.png`, `icona-mask-192.png`, `icona-mask-512.png` | Le icone. |
@@ -28,7 +28,42 @@ Nota: su GitHub c'è anche un vecchio file **`sw (1).js`** (versione 1.8,
 nato da un caricamento doppio). L'app non lo usa: si può cancellare.
 
 Dopo il caricamento: chiudi del tutto l'app, aspetta 10 minuti e riaprila.
-In fondo alla pagina deve esserci «versione 1.13».
+In fondo alla pagina deve esserci «versione 1.14».
+
+---
+
+## Modifiche della versione 1.14
+
+**L'app è di La Terra srl**: i fogli Excel e l'email al commercialista sono intestati «La Terra srl»
+(prima «La Terra – Viaggi in pullman»). Il logo per ora resta quello di prima.
+
+**Cancello della rimessa** (La Terra srl). Nuova scheda «Cancello» nella barra in basso. Si entra con il proprio
+**nome e PIN** personali (li aggiunge l'amministratore sul server); poi due pagine:
+
+- **Autorizzati**: i numeri che aprono il cancello chiamando la SIM del router RUT200. Fissi o temporanei
+  (24 ore, 48 ore, «Fino al…»), «Prolunga», «Revoca subito», data dell'informativa firmata, note. Le righe non
+  si cancellano mai; stato Attivo / Programmato / Scaduto / Revocato e «sul cancello: aggiornato / in attesa».
+  In fondo: registro delle modifiche e «Rigenera chiave».
+- **Registro**: ogni movimento del cancello (aperture, tentativi negati, numeri nascosti, messaggi del router),
+  con riepilogo di oggi, filtri (periodo, tipo, autista, numero), **Esporta Excel** ed **Esporta PDF**
+  con l'intestazione «La Terra srl – Cancello della rimessa».
+
+Elenco e registro **non stanno nell'archivio online**: stanno sul server dell'ufficio (guardiano 1.6), che li
+dà solo a chi entra con nome e PIN. L'indirizzo del guardiano non è scritto nell'app: lo scrive lo script di
+installazione nel file `server-ufficio.json`. Per questo la scheda funziona solo con l'app aperta
+**dal server dell'ufficio** (in ufficio o con la VPN). Sulla copia di GitHub la scheda «Cancello» non compare
+e il resto dell'app funziona come prima.
+
+**Nuova icona** (icone La Terra 1.1, cartella `presenze`): le icone stanno nella cartella **`icons`**
+(icon-192, icon-512, icon-maskable-192, icon-maskable-512, apple-touch-icon, favicon). Nel manifest il nome breve
+diventa «presenze». Su GitHub si possono cancellare i quattro file vecchi `icona-192.png`, `icona-512.png`,
+`icona-mask-192.png`, `icona-mask-512.png`: l'app non li usa più.
+
+Altre modifiche: in `sw.js` le risposte del server dell'ufficio e `/api/stato` non si tengono mai da parte
+(come già quelle dell'archivio). Nuovo indirizzo `/api/stato` (nome e versione, per le prove del server). Nessuna istruzione nuova in Supabase; presenze, riepilogo, crocette e file Excel per il
+commercialista non cambiano.
+
+Cambiano `index.html`, `sw.js`, `manifest.webmanifest` e questo README; si aggiunge la cartella `icons`.
 
 ---
 

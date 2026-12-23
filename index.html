@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- La Terra – Registro presenze · versione 1.13 · 19 dicembre 2026
+<!-- La Terra – Registro presenze · versione 1.14 · 22 dicembre 2026
      Telefono e computer tenuti insieme dall'archivio online.
      Storico delle modifiche: vedi README.md -->
 <html lang="it">
@@ -10,7 +10,7 @@
      a indirizzi https (l'archivio online e l'indirizzo per l'invio impostati nell'app).
      ATTENZIONE: se si cambia anche solo una lettera del codice (la parte «script» in fondo), l'impronta va rifatta
      (strumenti/p3_113.py), altrimenti l'app resta bianca. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-B3sbeHyhnSQQ5oUm81twEl+pWRUZjz9XA2dbBVxfCv4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n44ZrFWKR2Qt9L3Ib7tTUR4ubHG8OM+2auNSjcmGIbo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Presenze">
@@ -18,9 +18,9 @@
 <meta name="theme-color" content="#D9202F">
 <meta name="description" content="Presenze degli autisti e foglio mensile per il commercialista.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icona-192.png">
-<title>La Terra – Registro presenze</title>
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- Dalla 1.13 il carattere (Archivo) sta nella cartella «caratteri» dell'app: niente più Google Fonts.
      (Carlito, che arrivava insieme, non era usato da nessuna parte.) -->
 <link rel="stylesheet" href="./caratteri/caratteri.css">
@@ -509,6 +509,81 @@ table.griglia td.cella.visto{font-weight:900}
 .sheet .visto-nota.si{color:var(--accent)}
 .sheet .visto-nota.no{color:var(--ink-soft)}
 .sheet .visto-nota[hidden]{display:none}
+
+/* ---------- dalla 1.14: cancello della rimessa ---------- */
+#v-cancello [hidden],#sheetCn [hidden]{display:none!important}
+.cnseg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px}
+.cnseg button{flex:1;padding:9px 6px;border-radius:9px;font-weight:600;font-size:.9rem;color:var(--ink-soft)}
+.cnseg button.on{background:var(--accent);color:var(--accent-ink)}
+.cnstato{display:flex;align-items:center;gap:9px;font-size:.88rem;margin:0 0 12px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cnstato i{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--line-strong)}
+.cnstato.ok i{background:var(--accent)}
+.cnstato.attesa i{background:var(--ambra)}
+.cnstato.no i{background:var(--danger)}
+.cnavvisi{display:grid;gap:8px;margin:0 0 14px}
+.cnavviso{padding:10px 12px;border-radius:12px;font-size:.86rem;background:color-mix(in srgb,var(--danger) 12%,var(--card));border:1px solid color-mix(in srgb,var(--danger) 45%,var(--line))}
+.cnchisei{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--ink-soft);margin:0 0 10px}
+.cnchisei button{border:1px solid var(--line-strong);border-radius:10px;padding:6px 12px;font-weight:600;color:var(--ink);background:var(--card)}
+.cnentra{margin:0 0 14px}
+.cnentra-err{margin:0 0 12px;font-size:.85rem;color:var(--danger)}
+.cnerr{padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.9rem;margin:0 0 14px}
+.cngruppo{margin:18px 0 8px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+.cnriga{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.cnriga .r1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cnriga .r1 b{font-weight:700}
+.cnriga .num{font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:.9rem}
+.cnriga .r2{font-size:.82rem;color:var(--ink-soft);margin-top:4px}
+.cnriga .r3{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cnriga .r3 button{border:1px solid var(--line-strong);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:600;background:var(--paper)}
+.cnriga .r3 button.rosso{color:var(--danger)}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}
+.chip.attivo{background:color-mix(in srgb,var(--accent) 22%,var(--card));color:var(--accent)}
+.chip.programmato{background:color-mix(in srgb,var(--c-ri) 22%,var(--card));color:var(--c-ri)}
+.chip.scaduto,.chip.revocato{background:var(--line);color:var(--ink-soft)}
+.chip.attesa{background:color-mix(in srgb,var(--ambra) 25%,var(--card));color:var(--ambra)}
+.cnchiusi{display:block;margin:10px auto 0;color:var(--ink-soft);font-size:.85rem;text-decoration:underline}
+.cnsintesi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.cnsintesi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.cnsintesi b{display:block;font-size:1.35rem}
+.cnsintesi span{font-size:.72rem;color:var(--ink-soft)}
+.cnfiltri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.cnfiltri select,.cnfiltri input{width:100%;background:var(--card);border:1px solid var(--line-strong);border-radius:10px;padding:9px;min-height:42px}
+.cnfiltri .tutta{grid-column:1/-1}
+.cnmov{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.cnlista{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.cnmov:last-child{border-bottom:none}
+.cnmov .q{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--ink-soft);white-space:nowrap}
+.cnmov .t{font-weight:600}
+.cnmov .t.verde{color:var(--accent)}
+.cnmov .t.rosso{color:var(--danger)}
+.cnmov .t.grigio{color:var(--ink-soft);font-weight:500}
+.cnmov .d{grid-column:2;font-size:.82rem;color:var(--ink-soft)}
+.cnmov .d em{font-style:normal;color:var(--ambra)}
+.cnbott{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.cnform label{display:block;margin:0 16px 12px}
+.cnform label > span{display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:5px}
+.cnform input,.cnform select,.cnform textarea{width:100%;background:var(--paper);border:1px solid var(--line-strong);border-radius:11px;padding:11px;min-height:44px}
+.cnform textarea{min-height:70px;resize:vertical}
+.cnform .scelte{display:flex;gap:8px;margin:0 16px 12px;flex-wrap:wrap}
+.cnform .scelte button{flex:1;min-width:84px;border:1px solid var(--line-strong);border-radius:11px;padding:10px 8px;font-weight:600;background:var(--paper)}
+.cnform .scelte button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cnform .avv{margin:0 16px 12px;font-size:.82rem;color:var(--danger)}
+.cnform .bb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 16px 6px}
+.cnmodlist{font-size:.84rem}
+.cnmodlist div{padding:8px 0;border-bottom:1px solid var(--line)}
+.cnchiave{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;font-weight:700;word-break:break-all;padding:12px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;margin:10px 0;user-select:all}
+#cnStampa{display:none}
+@media print{
+  @page{margin:12mm}
+  body.stampa-cancello > *:not(#cnStampa){display:none!important}
+  body.stampa-cancello{padding:0;background:#fff;color:#000}
+  body.stampa-cancello #cnStampa{display:block}
+  #cnStampa h1{font-size:15pt;margin:0 0 2pt}
+  #cnStampa p{font-size:9pt;margin:0 0 8pt}
+  #cnStampa table{width:100%;border-collapse:collapse;font-size:8.5pt}
+  #cnStampa th,#cnStampa td{border:1px solid #999;padding:3pt 4pt;text-align:left;vertical-align:top}
+  #cnStampa th{background:#eee}
+}
 </style>
 </head>
 <body>
@@ -642,7 +717,78 @@ table.griglia td.cella.visto{font-weight:900}
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
     </div>
 
-    <p class="versione">La Terra · Registro presenze<br>versione 1.13</p>
+    <p class="versione">La Terra · Registro presenze<br>versione 1.14</p>
+  </section>
+
+  <!-- ============ CANCELLO DELLA RIMESSA (dalla 1.14) ============ -->
+  <section class="view" id="v-cancello">
+    <h2>Cancello della rimessa</h2>
+    <p class="sub">Chi può aprire il cancello chiamando la SIM del router, e il registro di ogni movimento. Il cancello si apre anche senza internet: qui si vede tutto appena la rete c'è.</p>
+    <div class="cnseg" role="tablist">
+      <button id="cnTabAut" class="on" role="tab">Autorizzati</button>
+      <button id="cnTabReg" role="tab">Registro</button>
+    </div>
+    <div id="cnChiSei" class="cnchisei" hidden><span></span><button id="cnEsci">Esci</button></div>
+    <div id="cnEntra" class="card cnentra" hidden>
+      <p class="piccolo" style="margin:0 0 12px">Per le pagine del cancello si entra con il proprio nome e il proprio PIN: li crea l'amministratore sul server. Il PIN non va detto a nessuno.</p>
+      <label class="campo"><span>Nome</span><input id="cnNome" maxlength="40" autocomplete="username" autocapitalize="words"></label>
+      <label class="campo"><span>PIN</span><input id="cnPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password"></label>
+      <p class="cnentra-err" id="cnEntraErr" hidden></p>
+      <button class="btn" id="cnEntraBtn">Entra</button>
+    </div>
+    <div id="cnStato" class="cnstato"><i></i><span>—</span></div>
+    <div id="cnAvvisi" class="cnavvisi"></div>
+    <div id="cnErrore" class="cnerr" hidden></div>
+
+    <div id="cnAut">
+      <button class="btn" id="cnAggiungi">Aggiungi un numero</button>
+      <div id="cnElenco"></div>
+      <button class="cnchiusi" id="cnMostraChiusi" hidden></button>
+      <h2 style="margin-top:28px">Registro delle modifiche</h2>
+      <p class="sub">Chi ha aggiunto, prolungato o revocato un numero, e quando. Non si cancella.</p>
+      <button class="btn ghost" id="cnApriModifiche">Mostra le modifiche degli ultimi 30 giorni</button>
+      <div id="cnModifiche" class="cnmodlist"></div>
+      <h2 style="margin-top:28px">Impostazioni del cancello</h2>
+      <div class="card">
+        <p class="piccolo" style="margin:0 0 10px">La chiave segreta serve al router (RUT200) per parlare con il server. Rigenerarla serve solo se si sospetta che sia uscita, o per installare il router: dopo va riscritta nel router.</p>
+        <p class="piccolo" id="cnChiaveInfo" style="margin:0 0 10px"></p>
+        <button class="btn ghost" id="cnRigenera">Rigenera chiave</button>
+        <div id="cnChiaveNuova" hidden></div>
+      </div>
+    </div>
+
+    <div id="cnReg" hidden>
+      <div class="cnsintesi">
+        <div><b id="cnApOggi">—</b><span>aperture oggi</span></div>
+        <div><b id="cnNegOggi">—</b><span>tentativi negati oggi</span></div>
+        <div><b id="cnUltimo">—</b><span>ultimo contatto</span></div>
+      </div>
+      <div class="cnfiltri">
+        <select id="cnPeriodo" aria-label="Periodo">
+          <option value="oggi">Oggi</option>
+          <option value="ieri">Ieri</option>
+          <option value="settimana">Ultimi 7 giorni</option>
+          <option value="mese">Questo mese</option>
+          <option value="scelto">Dal… al…</option>
+        </select>
+        <select id="cnTipo" aria-label="Tipo di movimento">
+          <option value="">Tutti i movimenti</option>
+          <option value="apertura_chiamata">Aperture da chiamata</option>
+          <option value="negati">Tentativi negati e numeri nascosti</option>
+          <option value="sistema">Messaggi di sistema</option>
+        </select>
+        <input type="date" id="cnDal" aria-label="Dal" hidden>
+        <input type="date" id="cnAl" aria-label="Al" hidden>
+        <select id="cnChi" class="tutta" aria-label="Autista"><option value="">Tutti gli autisti</option></select>
+        <input id="cnNumero" class="tutta" inputmode="tel" placeholder="Cerca un numero" autocomplete="off" aria-label="Numero">
+      </div>
+      <div class="cnbott">
+        <button class="btn ghost" id="cnExcel">Esporta Excel</button>
+        <button class="btn ghost" id="cnPdf">Esporta PDF</button>
+      </div>
+      <div id="cnMovimenti" class="cnlista"></div>
+      <p class="hint">Verde: aperture · rosso: tentativi negati · grigio: messaggi del router e del server. Le righe non si possono cambiare né cancellare.</p>
+    </div>
   </section>
 
 </main>
@@ -659,6 +805,10 @@ table.griglia td.cella.visto{font-weight:900}
   <button data-view="dipendenti">
     <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3 3 0 0 1 0 5.6M17.5 14.2A5.4 5.4 0 0 1 20.5 19"/></svg>
     Dipendenti
+  </button>
+  <button data-view="cancello">
+    <svg viewBox="0 0 24 24"><path d="M3 21V7M21 21V7M2 7h20M7 7v14M12 7v14M17 7v14M3 13h18"/><path d="M10 3l2-1 2 1"/></svg>
+    Cancello
   </button>
 </nav>
 
@@ -687,6 +837,38 @@ table.griglia td.cella.visto{font-weight:900}
   <p class="crnota" id="crNota"></p>
   <div class="crbtn"><button class="btn ghost" id="crAnnulla">Annulla</button><button class="btn" id="crSalva">Salva</button></div>
 </div>
+
+<div class="sheet cnform" id="sheetCn" role="dialog" aria-modal="true" aria-label="Numero autorizzato per il cancello">
+  <div class="grab"></div>
+  <h3 id="cnFormTitolo">Aggiungi un numero</h3>
+  <p class="who" id="cnFormChi">Il numero potrà aprire il cancello chiamando la SIM del router.</p>
+  <div id="cnFormNuovo">
+    <label><span>Autista</span><select id="cnFAut"></select></label>
+    <label id="cnFNomeL" hidden><span>Nome e cognome (esterno)</span><input id="cnFNome" autocomplete="off" maxlength="80"></label>
+    <label><span>Numeri di telefono (uno per riga)</span><textarea id="cnFNumeri" inputmode="tel" placeholder="+39 333 1234567"></textarea></label>
+    <div class="scelte" id="cnFTipo">
+      <button data-tipo="fisso" class="on">Fisso</button>
+      <button data-tipo="temporaneo">Temporaneo</button>
+    </div>
+    <label><span>Valido dal</span><input type="datetime-local" id="cnFDal"></label>
+  </div>
+  <div id="cnFFine">
+    <div class="scelte" id="cnFRapidi">
+      <button data-ore="24">24 ore</button>
+      <button data-ore="48">48 ore</button>
+      <button data-ore="0">Fino al…</button>
+    </div>
+    <label id="cnFAlL"><span>Valido fino al</span><input type="datetime-local" id="cnFAl"></label>
+  </div>
+  <div id="cnFAltro">
+    <label><span>Informativa firmata il</span><input type="date" id="cnFInf"></label>
+    <p class="avv" id="cnFInfAvv">Prima di autorizzare un numero l'autista deve aver firmato l'informativa sul registro del cancello.</p>
+    <label><span>Note</span><input id="cnFNote" maxlength="200" placeholder="per esempio: autista provvisorio, servizio del 23/12" autocomplete="off"></label>
+  </div>
+  <p class="avv" id="cnFErr" hidden></p>
+  <div class="bb"><button class="btn ghost" id="cnFAnnulla">Annulla</button><button class="btn" id="cnFSalva">Salva</button></div>
+</div>
+<div id="cnStampa"></div>
 
 <div class="scrim alto" id="scrim2"></div>
 <div class="modale" id="modale" role="alertdialog" aria-modal="true">
@@ -1634,7 +1816,7 @@ function creaFileExcel(){
 
   /* ---------- foglio delle presenze ---------- */
   const r = [];
-  r.push([{v:'La Terra – Viaggi in pullman', s:1}]);
+  r.push([{v:'La Terra srl', s:1}]);
   r.push([{v:'Foglio presenze – '+titoloMaiusc, s:2}]);
   r.push([{v:'Generato il '+oggi, s:3}]);
   r.push([]);
@@ -1669,7 +1851,7 @@ function creaFileExcel(){
 
   /* ---------- foglio dei pasti ---------- */
   const p2 = [];
-  p2.push([{v:'La Terra – Viaggi in pullman', s:1}]);
+  p2.push([{v:'La Terra srl', s:1}]);
   p2.push([{v:'Pasti – '+titoloMaiusc, s:2}]);
   p2.push([]);
   p2.push([{v:'Autista', s:5}, {v:'Importo pasti', s:4}]);
@@ -1715,7 +1897,7 @@ function base64Di(blob){
   });
 }
 function corpoEmail(titolo){
-  return 'Buongiorno,\nin allegato il foglio presenze di ' + titolo + '.\n\nLa Terra – Viaggi in pullman';
+  return 'Buongiorno,\nin allegato il foglio presenze di ' + titolo + '.\n\nLa Terra srl';
 }
 
 /* Manda davvero l'email. Restituisce vero se il servizio l'ha presa in carico. */
@@ -2076,6 +2258,7 @@ function showView(name){
     if(attesa && typeof attesa.then === 'function') attesa.then(()=>renderSummary());
   }
   if(name==='dipendenti') renderEmps();
+  if(name==='cancello') apriCancello();   // dalla 1.14
   window.scrollTo(0,0);
 }
 
@@ -2838,6 +3021,461 @@ function renderBlocco(){
     toast('Password tolta');
   });
 }
+
+
+/* ============================================================
+   Dalla 1.14: CANCELLO DELLA RIMESSA.
+   Il cancello lo apre il router RUT200 della rimessa quando lo chiama un numero autorizzato, anche senza internet.
+   Elenco dei numeri e registro stanno sul server dell'ufficio (guardiano 1.6): queste pagine li leggono e li cambiano
+   da lì, con l'accesso all'archivio dell'app (il server controlla con l'archivio chi è, e accetta solo gli account
+   scritti sul server). Funzionano quindi in ufficio o con la VPN, come l'agenda.
+   ============================================================ */
+
+const CN = {vista:'aut', righe:[], cancello:null, avvisi:[], movimenti:[], mostraChiusi:false,
+            caricando:false, regCaricato:'', modifica:null, tipoForm:'fisso', fine:null};
+const CN_TIPI = {
+  apertura_chiamata:      {t:'Apertura da chiamata', c:'verde'},
+  tentativo_negato:       {t:'Tentativo negato', c:'rosso'},
+  numero_nascosto:        {t:'Numero nascosto', c:'rosso'},
+  apertura_senza_chiamata:{t:'Apertura senza chiamata', c:'rosso'},
+  cancello_aperto:        {t:'Cancello aperto', c:'grigio'},
+  cancello_chiuso:        {t:'Cancello chiuso', c:'grigio'},
+  non_raggiungibile:      {t:'Cancello non raggiungibile', c:'grigio'},
+  connessione_tornata:    {t:'Connessione tornata', c:'grigio'},
+  sistema:                {t:'Messaggio del router', c:'grigio'}
+};
+const fmtCnBreve = new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtCnLungo = new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const fmtCnOra   = new Intl.DateTimeFormat('it-IT',{hour:'2-digit',minute:'2-digit'});
+function cnQuando(ms){ return ms ? fmtCnBreve.format(new Date(ms)).replace(',', '') : '—'; }
+
+/* il guardiano sta nel sito dell'agenda, sullo stesso server dell'app. Il suo indirizzo NON è scritto qui:
+   lo scrive lo script di installazione nel file server-ufficio.json accanto all'app (regole del server, 7.6),
+   leggendo la porta dell'agenda dal server. Per le prove si può cambiare con «cancelloUrl». */
+let cnIndirizzo = null;
+async function indirizzoCancello(){
+  const s = lsGet('cancelloUrl', '');
+  if(s) return new URL(s, location.href).href.replace(/\/+$/,'');
+  if(cnIndirizzo) return cnIndirizzo;
+  let j = null;
+  try{
+    const r = await fetch('./server-ufficio.json?t=' + Date.now(), {cache:'no-store', credentials:'omit'});
+    if(r.ok) j = await r.json();
+  }catch(e){}
+  const u = j && typeof j.guardiano === 'string' ? j.guardiano : '';
+  if(!/^https:\/\/[^\s]+$/.test(u) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(u)){
+    throw new Error('Su questo server manca l\'indirizzo del guardiano (file server-ufficio.json): rifate l\'installazione dell\'App Presenze.');
+  }
+  cnIndirizzo = u.replace(/\/+$/,'');
+  return cnIndirizzo;
+}
+/* sul sito di GitHub il server dell'ufficio non si raggiunge: lì la scheda del cancello non si mostra */
+const CANCELLO_QUI = !/\.github\.io$/i.test(location.hostname);
+if(!CANCELLO_QUI){ const b = document.querySelector('nav.tabs button[data-view="cancello"]'); if(b) b.hidden = true; }
+
+/* accesso alle pagine del cancello: nome e PIN personali (le persone le crea l'amministratore sul server).
+   Sul dispositivo resta solo il codice di accesso del server, che vale 12 ore. */
+function cnSessione(){
+  const tok = lsGet('cancelloSessione', '');
+  if(tok && Number(lsGet('cancelloScade', 0)) > Date.now()) return tok;
+  if(tok){ lsDel('cancelloSessione'); lsDel('cancelloScade'); }
+  return '';
+}
+async function chiamaCancello(metodo, percorso, corpo){
+  const opz = {method: metodo, cache:'no-store', credentials:'omit', headers:{}};
+  const tok = cnSessione();
+  if(tok) opz.headers['X-Cancello-Sessione'] = tok;
+  if(corpo){ opz.headers['Content-Type'] = 'application/json'; opz.body = JSON.stringify(corpo); }
+  let r;
+  const base = await indirizzoCancello();
+  try{ r = await fetch(base + percorso, opz); }
+  catch(e){ throw new Error('Il server dell\'ufficio non risponde: servono la rete dell\'ufficio (o la VPN) e il server acceso.'); }
+  let j = null;
+  try{ j = await r.json(); }catch(e){}
+  if(!j || typeof j !== 'object') throw new Error('Il server non ha risposto come doveva (' + r.status + '): il guardiano 1.6 è installato?');
+  if(j.ok === false){
+    if(j.code === 'accesso'){ lsDel('cancelloSessione'); lsDel('cancelloScade'); cnMostraEntra(j.error); }
+    const err = new Error(j.error || 'errore del server'); err.code = j.code; err.dati = j; throw err;
+  }
+  return j;
+}
+function cnMostraEntra(testo){
+  $('#cnEntra').hidden = false;
+  $('#cnChiSei').hidden = true;
+  $('#cnAut').hidden = true;
+  $('#cnReg').hidden = true;
+  $('#cnStato').hidden = true;
+  $('#cnAvvisi').innerHTML = '';
+  cnErrore('');
+  const e = $('#cnEntraErr');
+  e.textContent = testo && !/^Entra con il tuo nome/.test(testo) ? testo : '';
+  e.hidden = !e.textContent;
+}
+async function cnEntra(){
+  const nome = $('#cnNome').value.trim(), pin = $('#cnPin').value.trim();
+  const e = $('#cnEntraErr');
+  if(!nome || !pin){ e.textContent = 'Scrivi nome e PIN.'; e.hidden = false; return; }
+  const b = $('#cnEntraBtn');
+  b.disabled = true;
+  try{
+    const j = await chiamaCancello('POST', '/cancello/entra', {nome: nome, pin: pin});
+    lsSet('cancelloSessione', j.sessione); lsSet('cancelloScade', j.scade); lsSet('cancelloNome', j.nome);
+    $('#cnPin').value = '';
+    e.hidden = true;
+    cnVista(CN.vista);
+  }catch(x){ e.textContent = x.message; e.hidden = false; $('#cnPin').value = ''; }
+  finally{ b.disabled = false; }
+}
+async function cnEsci(){
+  try{ await chiamaCancello('POST', '/cancello/esci', {}); }catch(x){}
+  lsDel('cancelloSessione'); lsDel('cancelloScade');
+  cnMostraEntra('');
+}
+
+function cnErrore(testo){
+  const el = $('#cnErrore');
+  el.hidden = !testo;
+  el.textContent = testo || '';
+}
+
+function cnStatoCancello(c){
+  const box = $('#cnStato');
+  let cl = 'no', t;
+  if(!c){ t = 'Stato del cancello non ancora letto.'; cl = ''; }
+  else if(!c.ultimo){ t = 'Il cancello (RUT200) non si è ancora mai collegato al server.'; }
+  else if(!c.raggiungibile){ t = 'Cancello non raggiungibile dalle ' + cnQuando(c.ultimo) + ': si apre lo stesso per i numeri che ha già.'; }
+  else if(!c.aggiornato){ cl = 'attesa'; t = 'Cancello in attesa dell\'ultima modifica (fatta alle ' + cnQuando(c.in_attesa_da) + ') · ultimo contatto ' + fmtCnOra.format(new Date(c.ultimo)); }
+  else { cl = 'ok'; t = 'Cancello aggiornato · ultimo contatto ' + fmtCnOra.format(new Date(c.ultimo)); }
+  box.className = 'cnstato ' + cl;
+  box.querySelector('span').textContent = t;
+}
+function cnAvvisi(lista){
+  $('#cnAvvisi').innerHTML = (lista || []).map(a=>'<div class="cnavviso">'+escapeHtml(a.testo)+'</div>').join('');
+}
+
+function cnData(ms){ if(!ms) return ''; const d = new Date(ms); return isoOf(d) + 'T' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function cnDaData(v){ if(!v) return null; const t = new Date(v).getTime(); return isFinite(t) ? t : null; }
+
+/* ---------------- autorizzati ---------------- */
+function cnRiga(r){
+  const sulCanc = CN.cancello && (r.stato === 'attivo' || r.stato === 'programmato' || r.stato === 'revocato')
+    ? (CN.cancello.aggiornato ? '<span class="chip">sul cancello: aggiornato</span>' : '<span class="chip attesa">sul cancello: in attesa</span>') : '';
+  const periodo = r.tipo === 'fisso' && !r.al ? 'Fisso, dal ' + cnQuando(r.dal) : 'dal ' + cnQuando(r.dal) + ' al ' + cnQuando(r.al);
+  const statoTxt = {attivo:'Attivo', programmato:'Programmato', scaduto:'Scaduto', revocato:'Revocato'}[r.stato] || r.stato;
+  let azioni = '';
+  if(r.stato === 'attivo' || r.stato === 'programmato'){
+    azioni = '<div class="r3">' + (r.tipo === 'temporaneo' ? '<button data-cnprolunga="'+escapeHtml(r.id)+'">Prolunga</button>' : '')
+      + '<button class="rosso" data-cnrevoca="'+escapeHtml(r.id)+'">Revoca subito</button></div>';
+  }
+  const extra = [r.note, r.informativa ? 'informativa firmata il ' + r.informativa.split('-').reverse().join('/') : 'informativa non segnata',
+                 r.revocato_il ? 'revocato il ' + cnQuando(r.revocato_il) + (r.revocato_da ? ' da ' + r.revocato_da : '') : '',
+                 'inserito da ' + (r.creato_da || '—') + ' il ' + cnQuando(r.creato_il)].filter(Boolean).join(' · ');
+  return '<div class="cnriga"><div class="r1"><b>'+escapeHtml(r.nome)+'</b><span class="num">'+escapeHtml(r.numero)+'</span>'
+    + '<span class="chip '+r.stato+'">'+statoTxt+'</span>'+sulCanc+'</div>'
+    + '<div class="r2">'+(r.tipo === 'temporaneo' ? 'Temporaneo, ' : '')+escapeHtml(periodo)+'</div>'
+    + '<div class="r2">'+escapeHtml(extra)+'</div>' + azioni + '</div>';
+}
+function cnDisegnaElenco(){
+  const gruppi = {attivo:[], programmato:[], chiusi:[]};
+  CN.righe.forEach(r=>{ (r.stato === 'attivo' ? gruppi.attivo : r.stato === 'programmato' ? gruppi.programmato : gruppi.chiusi).push(r); });
+  const per = (a,b)=> a.nome.localeCompare(b.nome, 'it') || a.numero.localeCompare(b.numero);
+  gruppi.attivo.sort(per); gruppi.programmato.sort((a,b)=>a.dal-b.dal);
+  gruppi.chiusi.sort((a,b)=>Math.max(b.al||0,b.revocato_il||0)-Math.max(a.al||0,a.revocato_il||0));
+  let h = '';
+  h += '<div class="cngruppo">Attivi ('+gruppi.attivo.length+')</div>' + (gruppi.attivo.map(cnRiga).join('') || '<p class="piccolo">Nessun numero attivo.</p>');
+  if(gruppi.programmato.length) h += '<div class="cngruppo">Programmati ('+gruppi.programmato.length+')</div>' + gruppi.programmato.map(cnRiga).join('');
+  if(CN.mostraChiusi && gruppi.chiusi.length) h += '<div class="cngruppo">Scaduti e revocati ('+gruppi.chiusi.length+')</div>' + gruppi.chiusi.slice(0,200).map(cnRiga).join('');
+  $('#cnElenco').innerHTML = h;
+  const b = $('#cnMostraChiusi');
+  b.hidden = !gruppi.chiusi.length;
+  b.textContent = CN.mostraChiusi ? 'Nascondi scaduti e revocati' : 'Mostra scaduti e revocati (' + gruppi.chiusi.length + ')';
+}
+async function cnCaricaAut(silenzioso){
+  if(CN.caricando) return;
+  CN.caricando = true;
+  try{
+    const j = await chiamaCancello('GET', '/cancello/autorizzati');
+    CN.righe = j.righe || []; CN.cancello = j.cancello || null; CN.avvisi = j.avvisi || [];
+    cnErrore('');
+    cnStatoCancello(CN.cancello); cnAvvisi(CN.avvisi); cnDisegnaElenco();
+    const kc = CN.cancello && CN.cancello.chiave ? new Date(CN.cancello.chiave) : null;
+    $('#cnChiaveInfo').textContent = kc && isFinite(kc) ? 'Chiave attuale creata il ' + cnQuando(kc.getTime()) + '.' : 'La chiave del cancello non è ancora stata creata.';
+  }catch(e){ if(!silenzioso || !CN.righe.length) cnErrore(e.message); }
+  finally{ CN.caricando = false; }
+}
+
+/* ---------------- scheda: aggiungi o prolunga ---------------- */
+function cnApriForm(modo, riga){
+  CN.modifica = modo === 'prolunga' ? riga : null;
+  CN.fine = null;
+  $('#cnFErr').hidden = true;
+  $('#cnFormNuovo').hidden = modo === 'prolunga';
+  $('#cnFAltro').hidden = modo === 'prolunga';
+  $('#cnFormTitolo').textContent = modo === 'prolunga' ? 'Prolunga l\'autorizzazione' : 'Aggiungi un numero';
+  $('#cnFormChi').textContent = modo === 'prolunga' ? riga.nome + ' · ' + riga.numero + ' · ora fino al ' + cnQuando(riga.al)
+                                                    : 'Il numero potrà aprire il cancello chiamando la SIM del router.';
+  if(modo !== 'prolunga'){
+    const opz = ['<option value="">Scegli l\'autista…</option>'].concat(activeEmps().map(e=>'<option value="'+escapeHtml(e.id)+'">'+escapeHtml(e.nome)+'</option>'));
+    opz.push('<option value="*esterno">Altro (scrivi nome e cognome)</option>');
+    $('#cnFAut').innerHTML = opz.join('');
+    $('#cnFNome').value = ''; $('#cnFNomeL').hidden = true;
+    $('#cnFNumeri').value = ''; $('#cnFNote').value = ''; $('#cnFInf').value = '';
+    $('#cnFDal').value = cnData(Date.now());
+    cnTipo('fisso');
+  } else {
+    $('#cnFFine').hidden = false;
+    cnSegnaRapido(null);
+  }
+  $('#cnFAl').value = '';
+  cnAvvisoInformativa();
+  $('#sheetCn').classList.add('open'); $('#scrim').classList.add('open');
+}
+function cnChiudiForm(){ $('#sheetCn').classList.remove('open'); if(!$('#sheet').classList.contains('open') && !$('#sheetCr').classList.contains('open')) $('#scrim').classList.remove('open'); CN.modifica = null; }
+function cnTipo(t){
+  CN.tipoForm = t;
+  document.querySelectorAll('#cnFTipo button').forEach(b=>b.classList.toggle('on', b.dataset.tipo === t));
+  $('#cnFFine').hidden = t !== 'temporaneo';
+  cnSegnaRapido(null);
+}
+function cnSegnaRapido(ore){
+  document.querySelectorAll('#cnFRapidi button').forEach(b=>b.classList.toggle('on', ore !== null && Number(b.dataset.ore) === ore));
+  $('#cnFAlL').hidden = ore !== 0;
+  if(ore === null){ CN.fine = null; return; }
+  CN.fine = ore;
+  if(ore === 0 && !$('#cnFAl').value){
+    const base = CN.modifica ? Math.max(CN.modifica.al || Date.now(), Date.now()) : (cnDaData($('#cnFDal').value) || Date.now());
+    $('#cnFAl').value = cnData(base + 24*3600e3);
+  }
+}
+function cnAvvisoInformativa(){ $('#cnFInfAvv').hidden = !!$('#cnFInf').value || $('#cnFAltro').hidden; }
+function cnFineScelta(base){
+  if(CN.fine === null) return null;
+  if(CN.fine > 0) return base + CN.fine * 3600e3;
+  return cnDaData($('#cnFAl').value);
+}
+function cnErroreForm(t){ const e = $('#cnFErr'); e.textContent = t; e.hidden = false; }
+async function cnSalvaForm(){
+  const btn = $('#cnFSalva');
+  try{
+    btn.disabled = true;
+    if(CN.modifica){
+      const base = Math.max(CN.modifica.al || Date.now(), Date.now());
+      const al = cnFineScelta(base);
+      if(!al){ cnErroreForm('Scegli di quanto prolungare: 24 ore, 48 ore o fino al…'); return; }
+      await chiamaCancello('POST', '/cancello/prolunga', {id: CN.modifica.id, al: al});
+      toast('Prolungata: il cancello la riceve entro pochi minuti');
+    } else {
+      const aut = $('#cnFAut').value;
+      const nome = aut === '*esterno' ? $('#cnFNome').value.trim() : (aut ? empName(aut) : '');
+      if(!nome){ cnErroreForm(aut === '*esterno' ? 'Scrivi nome e cognome.' : 'Scegli l\'autista.'); return; }
+      const numeri = $('#cnFNumeri').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+      if(!numeri.length){ cnErroreForm('Scrivi almeno un numero di telefono.'); return; }
+      const dal = cnDaData($('#cnFDal').value) || Date.now();
+      let al = null;
+      if(CN.tipoForm === 'temporaneo'){
+        al = cnFineScelta(dal);
+        if(!al){ cnErroreForm('Per un temporaneo scegli 24 ore, 48 ore o fino al…'); return; }
+      }
+      if(!$('#cnFInf').value){
+        const si = await chiedi('Informativa non segnata', 'Per questo autista non è segnata l\'informativa firmata sul registro del cancello. Vuoi autorizzarlo lo stesso?');
+        if(!si) return;
+      }
+      await chiamaCancello('POST', '/cancello/autorizza', {numeri: numeri, nome: nome, dipendente: aut && aut !== '*esterno' ? aut : '',
+        tipo: CN.tipoForm, dal: dal, al: al, note: $('#cnFNote').value.trim(), informativa: $('#cnFInf').value});
+      toast('Aggiunto: il cancello lo riceve entro pochi minuti');
+    }
+    cnChiudiForm();
+    cnCaricaAut();
+  }catch(e){
+    if(e.code === 'doppio' && e.dati && e.dati.id){
+      const r = CN.righe.find(x=>x.id === e.dati.id);
+      if(r && r.tipo === 'temporaneo' && await chiedi('Numero già autorizzato', e.message + ' Vuoi prolungare quella?')){ cnChiudiForm(); cnApriForm('prolunga', r); return; }
+    }
+    cnErroreForm(e.message);
+  }finally{ btn.disabled = false; }
+}
+async function cnRevoca(id){
+  const r = CN.righe.find(x=>x.id === id);
+  if(!r) return;
+  if(!await chiedi('Revocare subito?', r.nome + ' (' + r.numero + ') non potrà più aprire il cancello appena il router riceve l\'elenco, di solito entro pochi minuti.')) return;
+  try{
+    await chiamaCancello('POST', '/cancello/revoca', {id: id});
+    toast('Revocato');
+    cnCaricaAut();
+  }catch(e){ toast(e.message); }
+}
+async function cnModifiche(){
+  const box = $('#cnModifiche');
+  box.innerHTML = '<p class="piccolo">Leggo…</p>';
+  try{
+    const oggi = todayISO();
+    const j = await chiamaCancello('GET', '/cancello/modifiche?dal=' + shiftDay(oggi, -30) + '&al=' + oggi);
+    const nomi = {aggiunta:'aggiunto', prolunga:'prolungato', revoca:'revocato', 'chiave rigenerata':'chiave del cancello rigenerata'};
+    box.innerHTML = (j.modifiche || []).map(m=>{
+      const d = m.dopo || {};
+      const dett = m.cosa === 'chiave rigenerata' ? '' : ' ' + (m.nome || '') + ' ' + (m.numero || '') + (d.al ? ' (fino al ' + cnQuando(d.al) + ')' : (m.cosa === 'aggiunta' ? ' (fisso)' : ''));
+      return '<div><b>' + cnQuando(m.quando) + '</b> · ' + escapeHtml(m.chi || '') + ' · ' + escapeHtml((nomi[m.cosa] || m.cosa) + dett) + '</div>';
+    }).join('') || '<p class="piccolo">Nessuna modifica negli ultimi 30 giorni.</p>';
+  }catch(e){ box.innerHTML = '<p class="piccolo">' + escapeHtml(e.message) + '</p>'; }
+}
+async function cnRigenera(){
+  if(!await chiedi('Rigenerare la chiave del cancello?', 'La chiave di adesso smette subito di valere: finché non scrivete quella nuova nel router (RUT200), il registro non si aggiorna e le modifiche non arrivano al cancello. Il cancello però si apre lo stesso per i numeri che ha già.')) return;
+  try{
+    const j = await chiamaCancello('POST', '/cancello/chiave', {});
+    const box = $('#cnChiaveNuova');
+    box.hidden = false;
+    box.innerHTML = '<p class="piccolo" style="margin:12px 0 0"><b>Chiave nuova</b> (si vede solo adesso): scrivetela nel router come spiega il LEGGIMI del cancello. Non mandatela a nessuno e non scrivetela in chat.</p><div class="cnchiave"></div>';
+    box.querySelector('.cnchiave').textContent = j.chiave;
+    cnCaricaAut(true);
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------------- registro ---------------- */
+function cnPeriodoScelto(){
+  const p = $('#cnPeriodo').value, oggi = todayISO();
+  if(p === 'ieri') return [shiftDay(oggi,-1), shiftDay(oggi,-1)];
+  if(p === 'settimana') return [shiftDay(oggi,-6), oggi];
+  if(p === 'mese') return [oggi.slice(0,8) + '01', oggi];
+  if(p === 'scelto') return [$('#cnDal').value || oggi, $('#cnAl').value || $('#cnDal').value || oggi];
+  return [oggi, oggi];
+}
+async function cnCaricaReg(){
+  const [dal, al] = cnPeriodoScelto();
+  try{
+    const j = await chiamaCancello('GET', '/cancello/registro?dal=' + dal + '&al=' + al);
+    CN.movimenti = j.movimenti || []; CN.cancello = j.cancello || CN.cancello; CN.avvisi = j.avvisi || [];
+    CN.regCaricato = dal + '/' + al;
+    cnErrore(j.troppe ? 'Nel periodo ci sono più di 5000 movimenti: si vedono gli ultimi 5000. Scegli un periodo più corto.' : '');
+    $('#cnApOggi').textContent = j.sintesi ? j.sintesi.aperture_oggi : '—';
+    $('#cnNegOggi').textContent = j.sintesi ? j.sintesi.negati_oggi : '—';
+    $('#cnUltimo').textContent = CN.cancello && CN.cancello.ultimo ? fmtCnOra.format(new Date(CN.cancello.ultimo)) : '—';
+    cnStatoCancello(CN.cancello); cnAvvisi(CN.avvisi);
+    const chi = Array.from(new Set(CN.movimenti.map(m=>m.nome).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'it'));
+    const prima = $('#cnChi').value;
+    $('#cnChi').innerHTML = '<option value="">Tutti gli autisti</option>' + chi.map(n=>'<option>'+escapeHtml(n)+'</option>').join('');
+    if(chi.includes(prima)) $('#cnChi').value = prima;
+    cnDisegnaReg();
+  }catch(e){ cnErrore(e.message); }
+}
+function cnFiltrati(){
+  const tipo = $('#cnTipo').value, chi = $('#cnChi').value, num = $('#cnNumero').value.replace(/\D/g,'');
+  return CN.movimenti.filter(m=>{
+    if(tipo === 'negati' && !['tentativo_negato','numero_nascosto','apertura_senza_chiamata'].includes(m.tipo)) return false;
+    if(tipo === 'sistema' && !['sistema','non_raggiungibile','connessione_tornata','cancello_aperto','cancello_chiuso'].includes(m.tipo)) return false;
+    if(tipo === 'apertura_chiamata' && m.tipo !== 'apertura_chiamata') return false;
+    if(chi && m.nome !== chi) return false;
+    if(num && !String(m.numero || '').replace(/\D/g,'').includes(num)) return false;
+    return true;
+  });
+}
+function cnDettagli(m){
+  const p = [];
+  if(m.nome) p.push(m.nome + (m.auth ? ' (' + m.auth + ')' : ''));
+  if(m.numero) p.push(m.numero);
+  if(m.testo) p.push(m.testo);
+  return p;
+}
+function cnDisegnaReg(){
+  const l = cnFiltrati();
+  $('#cnMovimenti').innerHTML = l.map(m=>{
+    const t = CN_TIPI[m.tipo] || {t:m.tipo, c:'grigio'};
+    const d = cnDettagli(m).map(escapeHtml).join(' · ');
+    return '<div class="cnmov"><span class="q">'+fmtCnLungo.format(new Date(m.ora)).replace(',', '')+'</span><span class="t '+t.c+'">'+escapeHtml(t.t)+'</span>'
+      + (d || m.nota ? '<span class="d">'+d+(m.nota ? (d ? ' · ' : '')+'<em>'+escapeHtml(m.nota)+'</em>' : '')+'</span>' : '') + '</div>';
+  }).join('') || '<div class="cnmov"><span class="d" style="grid-column:1/-1">Nessun movimento nel periodo scelto.</span></div>';
+}
+function cnTitoloPeriodo(){
+  const [dal, al] = cnPeriodoScelto();
+  const it = s => s.split('-').reverse().join('/');
+  return dal === al ? 'del ' + it(dal) : 'dal ' + it(dal) + ' al ' + it(al);
+}
+function cnRigheExport(){
+  return cnFiltrati().slice().reverse().map(m=>{
+    const t = CN_TIPI[m.tipo] || {t:m.tipo};
+    return [fmtCnLungo.format(new Date(m.ora)).replace(',', ''), t.t, m.nome || '', m.numero || '', m.auth || '', [m.testo, m.nota].filter(Boolean).join(' · ')];
+  });
+}
+function cnExcel(){
+  const righe = cnRigheExport();
+  const stampa = new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date());
+  const r = [];
+  r.push([{v:'La Terra srl – Cancello della rimessa', s:1}]);
+  r.push([{v:'Registro movimenti ' + cnTitoloPeriodo(), s:2}]);
+  r.push([{v:'Stampato il ' + stampa.replace(',', '') + ' · ' + righe.length + ' movimenti', s:3}]);
+  r.push([]);
+  const testa = ['Data e ora','Movimento','Autista','Numero','Autorizzazione','Note'].map(v=>({v:v, s:5}));
+  testa.alt = 22;
+  r.push(testa);
+  righe.forEach(x=>r.push(x.map(v=>({v:v, s:7}))));
+  const blob = creaXlsx([{nome:'Registro cancello', righe:r, colonne:[{da:1,a:1,larg:20},{da:2,a:2,larg:24},{da:3,a:3,larg:24},{da:4,a:4,larg:16},{da:5,a:5,larg:14},{da:6,a:6,larg:60}]}]);
+  const [dal, al] = cnPeriodoScelto();
+  scarica(blob, 'Registro cancello ' + dal + (al !== dal ? ' - ' + al : '') + '.xlsx');
+  toast('File pronto');
+}
+function cnPdf(){
+  const righe = cnRigheExport();
+  const stampa = new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date());
+  const box = $('#cnStampa');
+  box.innerHTML = '<h1>La Terra srl – Cancello della rimessa</h1><p>Registro movimenti ' + escapeHtml(cnTitoloPeriodo()) + ' · stampato il ' + escapeHtml(stampa.replace(',', '')) + ' · ' + righe.length + ' movimenti</p>'
+    + '<table><thead><tr><th>Data e ora</th><th>Movimento</th><th>Autista</th><th>Numero</th><th>Autorizzazione</th><th>Note</th></tr></thead><tbody>'
+    + righe.map(x=>'<tr>' + x.map(v=>'<td>'+escapeHtml(v)+'</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  document.body.classList.add('stampa-cancello');
+  const fine = ()=>{ document.body.classList.remove('stampa-cancello'); window.removeEventListener('afterprint', fine); };
+  window.addEventListener('afterprint', fine);
+  setTimeout(()=>{ window.print(); setTimeout(fine, 1500); }, 50);
+}
+
+/* ---------------- navigazione ---------------- */
+function cnVista(v){
+  CN.vista = v;
+  $('#cnTabAut').classList.toggle('on', v === 'aut');
+  $('#cnTabReg').classList.toggle('on', v === 'reg');
+  if(!cnSessione()){ cnMostraEntra(''); return; }
+  $('#cnEntra').hidden = true;
+  $('#cnChiSei').hidden = false;
+  $('#cnChiSei span').textContent = 'Entrato come ' + lsGet('cancelloNome', '');
+  $('#cnStato').hidden = false;
+  $('#cnAut').hidden = v !== 'aut';
+  $('#cnReg').hidden = v !== 'reg';
+  cnErrore('');
+  if(v === 'aut') cnCaricaAut(); else cnCaricaReg();
+}
+function apriCancello(){ cnVista(CN.vista); }
+$('#cnNome').value = lsGet('cancelloNome', '');
+$('#cnEntraBtn').addEventListener('click', cnEntra);
+$('#cnPin').addEventListener('keydown', e=>{ if(e.key === 'Enter') cnEntra(); });
+$('#cnEsci').addEventListener('click', cnEsci);
+$('#cnTabAut').addEventListener('click', ()=>cnVista('aut'));
+$('#cnTabReg').addEventListener('click', ()=>cnVista('reg'));
+$('#cnAggiungi').addEventListener('click', ()=>cnApriForm('nuovo'));
+$('#cnMostraChiusi').addEventListener('click', ()=>{ CN.mostraChiusi = !CN.mostraChiusi; cnDisegnaElenco(); });
+$('#cnElenco').addEventListener('click', e=>{
+  const p = e.target.closest('[data-cnprolunga]'), r = e.target.closest('[data-cnrevoca]');
+  if(p){ const x = CN.righe.find(y=>y.id === p.dataset.cnprolunga); if(x) cnApriForm('prolunga', x); }
+  if(r) cnRevoca(r.dataset.cnrevoca);
+});
+$('#cnApriModifiche').addEventListener('click', cnModifiche);
+$('#cnRigenera').addEventListener('click', cnRigenera);
+$('#cnFAut').addEventListener('change', e=>{ $('#cnFNomeL').hidden = e.target.value !== '*esterno'; });
+$('#cnFTipo').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) cnTipo(b.dataset.tipo); });
+$('#cnFRapidi').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) cnSegnaRapido(Number(b.dataset.ore)); });
+$('#cnFInf').addEventListener('input', cnAvvisoInformativa);
+$('#cnFAnnulla').addEventListener('click', cnChiudiForm);
+$('#cnFSalva').addEventListener('click', cnSalvaForm);
+$('#cnPeriodo').addEventListener('change', ()=>{ const s = $('#cnPeriodo').value === 'scelto'; $('#cnDal').hidden = !s; $('#cnAl').hidden = !s; if(s && !$('#cnDal').value){ $('#cnDal').value = todayISO(); $('#cnAl').value = todayISO(); } cnCaricaReg(); });
+$('#cnDal').addEventListener('change', cnCaricaReg);
+$('#cnAl').addEventListener('change', cnCaricaReg);
+$('#cnTipo').addEventListener('change', cnDisegnaReg);
+$('#cnChi').addEventListener('change', cnDisegnaReg);
+$('#cnNumero').addEventListener('input', cnDisegnaReg);
+$('#cnExcel').addEventListener('click', cnExcel);
+$('#cnPdf').addEventListener('click', cnPdf);
+/* con la pagina aperta, si rilegge da sola ogni minuto */
+setInterval(()=>{ if($('#v-cancello').classList.contains('active') && cnSessione() && !$('#sheetCn').classList.contains('open') && !document.hidden){ if(CN.vista === 'aut') cnCaricaAut(true); else cnCaricaReg(); } }, 60000);
+
+$('#scrim').addEventListener('click', ()=>{ if($('#sheetCn').classList.contains('open')) cnChiudiForm(); });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && $('#sheetCn').classList.contains('open') && !$('#modale').classList.contains('open')) cnChiudiForm(); });
+
 
 /* ---------------- funziona anche senza rete ---------------- */
 if('serviceWorker' in navigator && location.protocol !== 'file:'){

@@ -8,16 +8,20 @@
    c'è qualcosa di nuovo da prendere.
    ============================================================ */
 
-const VERSIONE = 'presenze-1.13';
+const VERSIONE = 'presenze-1.14';
 
 const DA_TENERE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icona-192.png',
-  './icona-512.png',
-  './icona-mask-192.png',
-  './icona-mask-512.png',
+  // dalla 1.14 le icone del pacchetto «icone-la-terra» 1.1
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon.ico',
+  './icons/favicon-64.png',
   // dalla 1.13 il carattere dell'app sta qui (prima arrivava da Google Fonts)
   './caratteri/caratteri.css',
   './caratteri/archivo-latin-ext-400-normal.woff2',
@@ -60,8 +64,11 @@ self.addEventListener('fetch', (evento) => {
   // Le chiamate all'archivio online non si tengono MAI da parte: se le
   // tenessimo, il telefono continuerebbe a rivedere i dati di prima e la
   // sincronizzazione sembrerebbe funzionare senza portare niente di nuovo.
+  // Dalla 1.14 neanche le risposte del server dell'ufficio (guardiano: cancello della rimessa) e /api/stato.
   if (indirizzo.pathname.indexOf('/rest/') === 0
       || indirizzo.pathname.indexOf('/auth/') === 0
+      || indirizzo.pathname.indexOf('/guardiano/') !== -1
+      || indirizzo.pathname.indexOf('/api/') !== -1
       || indirizzo.search) return;
 
   // L'app: si prova la rete, così un aggiornamento arriva subito.
